@@ -210,3 +210,40 @@ int take_fifo(Product *p, int qty)
     return cost;
 
 }
+
+Product *choose_gift(void)
+
+{
+    Product *best = NULL;
+
+    int margin;
+
+    int best_margin;
+
+    Product *p = products;
+
+    while (p != NULL)
+
+        {
+            if ((p->price != -1) && (p->head != NULL))
+
+                {
+                    margin = p->price - p->head->cost;
+
+                    if ((best == NULL) ||(margin < best_margin))
+
+                        {
+                            best = p;
+
+                            best_margin = margin;
+                        }
+
+                }
+
+            p = p->next;
+        }
+   
+    
+    return best;
+
+}

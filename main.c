@@ -148,6 +148,16 @@ int main (void)
           checkout(filename);
         }
 
+      else if (strcmp(command, "PROMO") == 0)
+
+        {
+          sscanf(line, "%31s %15s %d %15s %d", command, promo_a, &promo_n, promo_b, &promo_p);
+
+          promo_active = 1;
+
+          printf("OK PROMO\n");
+        }
+
     }
 
   free_all_products();

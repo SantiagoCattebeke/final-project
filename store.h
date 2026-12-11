@@ -72,5 +72,12 @@ void add_to_cart(const char *cid, const char *pid, int quantity);
 int cart_quantity(Cart *c, const char *pid);
 void checkout(const char *cid);
 int take_fifo(Product *p, int qty);
+extern int promo_active;
+extern char promo_a[16];
+extern int promo_n;
+extern char promo_b[16];
+extern int promo_p;
+Product *choose_gift(void);
+
 #endif
 

@@ -176,13 +176,32 @@ void checkout(const char *cid)
 
                     cost += take_fifo(p, quantity);
 
+                    if ((promo_active == 1) && (strcmp(p->id, promo_b) == 0) && (cart_quantity(c, promo_a) >= promo_n))
+
+                        {
+                            porcentage = promo_p;
+                        }
+
                     int subtotal = (p->price * quantity * porcentage + 50)/100;
 
                     total = total + subtotal;
 
-                    printf("  %s x%d @%d = %d\n", p->id, quantity, p->price, subtotal);
+                    if (porcentage != 100)
 
-                }
+                        {
+                            printf("  %s x%d @%d *%d%% = %d\n", p->id, quantity, p->price, porcentage, subtotal);
+                        }
+
+                    else 
+                    
+                        {   
+                            printf("  %s x%d @%d = %d\n", p->id, quantity, p->price, subtotal);
+
+                        }
+
+                
+                
+                }       
             
             p = p->next;
         }
@@ -191,15 +210,53 @@ void checkout(const char *cid)
 
     printf("COST %d\n", cost);
 
-    printf("GIFT none\n");
+    int gifts = total/1000;
 
-    int profit = total - cost;
+    int gift_cost = 0;
+
+    int given = 0;
+
+    for (int i = 0; i < gifts; i++)
+
+        {
+            Product *gp = choose_gift();
+            
+            if (gp == NULL)
+
+                {
+                    break;
+                }
+
+            int unit_cost = gp->head->cost;
+
+            gift_cost += take_fifo(gp, 1);
+
+            printf("GIFT %s @%d\n", gp->id, unit_cost);
+
+            given++;
+        }
+
+    if (given == 0)
+
+        {
+            printf("GIFT none\n");
+        }
+
+    else if (given < gifts)
+
+        {
+            printf("GIFT_SHORT %d\n", (gifts - given));
+        }
+
+    int profit = total - cost - gift_cost;
 
     printf("PROFIT %d\n", profit);
 
     revenue += total;
 
     cogs += cost;
+
+    giftcost += gift_cost;
 
     c->open = 0;
 }

@@ -8,6 +8,12 @@ int revenue = 0;
 int cogs = 0;
 int giftcost = 0;
 
+int promo_active;
+int promo_n;
+int promo_p;
+char promo_a[16];
+char promo_b[16];
+
 int import_file(const char *filename)
 
 {
@@ -151,7 +157,19 @@ int save_file(const char *filename)
     
     p = products;
 
-    fprintf(f,"PROMO 0\n");
+    if (promo_active == 1)
+
+        {
+            fprintf(f, "PROMO 1\n");
+            fprintf(f, "%s %d %s %d\n", promo_a, promo_n, promo_b, promo_p);
+        }
+
+    else 
+
+        {
+            fprintf(f, "PROMO 0\n");
+        }
+    
 
     fprintf(f,"TOTALS %d %d %d\n", revenue, cogs, giftcost);
 
@@ -254,11 +272,21 @@ int load_file(const char *filename)
 
         {
             fgets(line, sizeof(line), f);
+            
+            sscanf(line, "%15s %d %15s %d", promo_a, &promo_n, promo_b, &promo_p);
+
+            promo_active = 1;
+        }
+
+    else
+
+        {
+            promo_active = 0;
         }
 
     fgets(line, sizeof(line), f);
 
-    sscanf(line, "TOTALS %d %d %d", &bid, &quantity, &cost);
+    sscanf(line, "TOTALS %d %d %d", &revenue, &cogs, &giftcost);
 
     fgets(line, sizeof(line), f);
 
@@ -269,11 +297,17 @@ int load_file(const char *filename)
         {
             fgets(line, sizeof(line), f);
 
-            sscanf(line, "%15s %d %d %d", id, &revenue, &cogs, &giftcost);
+            sscanf(line, "%15s %d %d %d", id, &bid, &quantity, &cost);
 
             Product *p = find_product(id);
 
             add_batch(p, bid, quantity, cost);
+        }
+
+    for (int i = 0; i < 10; i++)
+
+        {
+            shopping_carts[i].open = 0;
         }
     
     fclose(f);
