@@ -173,8 +173,40 @@ void set_price(const char *pid, int price)
 
     printf("OK PRICE %s %d\n", p->id, p->price);
 
+}
 
+int take_fifo(Product *p, int qty)
 
+{
+    int cost = 0;
 
+    while (qty > 0)
+
+        {
+            batch *b = p->head;
+
+            if (b->quantity <= qty)
+
+                {
+                    cost += b->quantity * b->cost;
+
+                    qty -= b->quantity;
+
+                    remove_first_batch(p);
+                }
+
+            else 
+
+                {
+                    cost += qty * b->cost;
+
+                    b->quantity -= qty;
+
+                    qty = 0;
+
+                }
+        }
+
+    return cost;
 
 }

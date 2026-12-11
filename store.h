@@ -29,6 +29,24 @@ typedef struct Product
 
 } Product;
 
+typedef struct Item
+
+    {
+        char id[16];
+        int quantity;
+
+    } Item;
+
+typedef struct Cart
+
+    {
+        char id[16];
+        Item item[100];
+        int item_count;
+        int open;
+
+    } Cart;
+
 extern Product *products;   /* first product of the catalog (sorted by ID) */
 
 Product *find_product(const char *id);
@@ -47,6 +65,12 @@ extern int giftcost;
 void report(void);
 int save_file(const char *filename);
 int load_file(const char *filename);
-
+extern Cart shopping_carts[10];
+Cart *find_cart(const char *cid);
+void create_cart(const char *cid);
+void add_to_cart(const char *cid, const char *pid, int quantity);
+int cart_quantity(Cart *c, const char *pid);
+void checkout(const char *cid);
+int take_fifo(Product *p, int qty);
 #endif
 

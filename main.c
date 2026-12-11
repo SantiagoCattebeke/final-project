@@ -11,6 +11,8 @@ int main (void)
   char line[256];
   char command[32];
   char filename[256];
+  char pid [16];
+  int quantity;
 
   while (fgets(line,  sizeof(line), stdin) != NULL)
 
@@ -118,6 +120,32 @@ int main (void)
               printf("OK LOAD\n");
             }
 
+        }
+
+      else if (strcmp(command, "CART") == 0)
+
+        {
+          sscanf(line, "%31s %255s", command, filename);
+
+          create_cart(filename);
+
+        }
+
+      else if (strcmp(command, "ADD") == 0)
+
+        {
+          sscanf(line, "%31s %255s %15s %d", command, filename, pid, &quantity);
+
+          add_to_cart(filename, pid, quantity);
+
+        }
+
+      else if (strcmp(command, "CHECKOUT") == 0)
+
+        {
+          sscanf(line, "%31s %255s", command, filename);
+
+          checkout(filename);
         }
 
     }
